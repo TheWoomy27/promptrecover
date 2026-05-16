@@ -1,0 +1,74 @@
+# promptrecover captures global keyboard input. Treat this file as security-sensitive.
+
+pause_threshold_ms = 5000
+history_size = 80
+default_keybind = "Super+Alt+V"
+menu_keybind = "Super+Shift+P"
+enable_notifications = true
+ignore_password_fields = true
+
+# Recommended on Hyprland: keep this false and bind the CLI commands in Hyprland.
+# If true, the daemon itself watches default_keybind and menu_keybind from raw evdev.
+daemon_hotkeys = false
+
+min_prompt_chars = 2
+flush_interval_ms = 500
+rescan_interval_ms = 3000
+window_probe_ms = 750
+
+# Avoid recording shortcut chords. Set capture_with_alt = true if your layout needs AltGr
+# and xkbcommon reports it as Alt.
+capture_with_ctrl = false
+capture_with_alt = false
+capture_with_super = false
+
+# "apply" makes Backspace correct the recovered prompt. "preserve" keeps original
+# typed text before deletion.
+backspace_behavior = "apply"
+
+# Leave empty to let libxkbcommon use XKB_DEFAULT_* or its system defaults.
+keyboard_layout = ""
+keyboard_model = ""
+keyboard_variant = ""
+keyboard_options = ""
+
+# Empty capture_window_classes means capture in all non-ignored windows.
+capture_window_classes = []
+ignore_window_classes = [
+  "1password",
+  "bitwarden",
+  "keepass",
+  "keepassxc",
+  "org.keepassxc.keepassxc",
+  "seahorse",
+  "pinentry",
+  "ssh-askpass",
+  "polkit",
+]
+ignore_window_titles = [
+  "password",
+  "passphrase",
+  "pinentry",
+  "unlock",
+  "secret",
+  "one-time code",
+]
+ignore_device_names = [
+  "virtual",
+  "virtual-keyboard",
+  "wtype",
+  "ydotool",
+  "dotool",
+  "uinput",
+  "promptrecover",
+]
+
+# paste_backend: "auto", "wtype", "clipboard", or "xdotool"
+paste_backend = "auto"
+paste_enter_as_shift_enter = true
+wtype_delay_ms = 1
+
+# selector: "auto", "wofi", "fuzzel", "rofi", or "vicinae"
+selector = "auto"
+menu_lines = 15
+max_preview_chars = 140

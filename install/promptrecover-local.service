@@ -1,0 +1,15 @@
+[Unit]
+Description=promptrecover typed text recovery daemon
+Documentation=file:%h/.local/share/doc/promptrecover/README.md
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/promptrecover daemon
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

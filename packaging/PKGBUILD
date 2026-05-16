@@ -1,0 +1,41 @@
+# Maintainer: Your Name <you@example.com>
+pkgname=promptrecover
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Recover recently typed prompts and long text snippets on Linux/Wayland'
+arch=('x86_64' 'aarch64')
+url='https://example.invalid/promptrecover'
+license=('MIT')
+depends=('gcc-libs' 'glibc' 'libxkbcommon')
+makedepends=('cargo')
+optdepends=(
+  'wtype: native Wayland text insertion'
+  'wl-clipboard: clipboard paste fallback for Wayland'
+  'xdotool: X11/XWayland text insertion fallback'
+  'wofi: selector menu backend'
+  'fuzzel: selector menu backend'
+  'rofi: selector menu backend'
+  'vicinae: selector menu backend'
+  'libnotify: desktop notifications via notify-send'
+)
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  cargo build --release --locked
+}
+
+check() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  cargo test --release --locked
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -Dm755 "target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+  install -Dm644 "install/promptrecover.service" "${pkgdir}/usr/lib/systemd/user/promptrecover.service"
+  install -Dm644 "config/promptrecover.toml" "${pkgdir}/usr/share/doc/${pkgname}/config.toml"
+  install -Dm644 "README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
